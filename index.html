@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="glass-card main-card">
+        <div class="header">
+            <h2>Expense Tracker</h2>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+
+        <div id="notification" class="notification hidden"></div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h4>Total Expenses</h4>
+                <p id="total-expenses">₹0</p>
+            </div>
+            <div class="summary-card">
+                <h4>This Month</h4>
+                <p id="month-expenses">₹0</p>
+            </div>
+            <div class="summary-card">
+                <h4>Transactions</h4>
+                <p id="count-expenses">0</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Input Section -->
+        <h3 style="margin-top: 0;">Add New Expense</h3>
+        <div class="input-section">
+            <input type="text" id="title" placeholder="Expense title" oninput="autoDetectCategory(this.value)">
+            <input type="number" id="amount" placeholder="Amount (₹)" min="0" step="0.01">
+            <input type="text" id="category" placeholder="Category">
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-success" onclick="addExpense()">Add Expense</button>
+            <button class="btn btn-voice" id="voice-btn" onclick="startVoice()">Voice Input</button>
+        </div>
+
+        <hr>
+
+        <!-- Charts Section -->
+        <h3>Analytics</h3>
+        <div class="charts-container">
+            <div class="chart-box">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-box"><br>
+                <br>
+                <br>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- Filter & Search Section -->
+        <h3>Your Expenses</h3>
+        <div class="filter-section">
+            <input type="text" id="search-input" placeholder="Search by title or category..." oninput="filterExpenses()">
+            <select id="category-filter" onchange="filterExpenses()">
+                <option value="All">All Categories</option>
+            </select>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">No expenses found</div>
+        <ul id="list" class="expense-list"></ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    window.onload = function () {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            window.location.href = "login.html";
+            return;
+        }
+        loadExpenses();
+    };
+</script>
+
+</body>
+</html>

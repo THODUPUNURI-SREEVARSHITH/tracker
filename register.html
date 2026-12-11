@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h2 style="text-align: center; margin-bottom: 8px;">Create Account</h2>
+        <p style="margin-top: 0; margin-bottom: 32px;">Join our premium expense tracking platform</p>
+        
+        <div id="auth-notification" class="notification hidden"></div>
+        
+        <div class="input-section" style="grid-template-columns: 1fr;">
+            <input type="text" id="reg-username" placeholder="Choose a Username" autocomplete="username">
+            <input type="password" id="reg-password" placeholder="Create a Password" autocomplete="new-password">
+            <button class="btn btn-success" onclick="register()">Create Account</button>
+        </div>
+        
+        <p style="margin-top: 24px;">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
